@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HUBO — Vos abonnements, maîtrisés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">📦</div>
+      <div>
+        <div class="logo-text">HUBO</div>
+        <div class="logo-sub">Gestion abonnements</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section">Principal</div>
+      <div class="nav-item active" onclick="showView('dashboard')">
+        <span class="icon">🏠</span> Tableau de bord
+      </div>
+      <div class="nav-item" onclick="showView('subscriptions')">
+        <span class="icon">📋</span> Abonnements
+        <span class="nav-badge" id="nav-count">0</span>
+      </div>
+      <div class="nav-item" onclick="showView('calendar')">
+        <span class="icon">📅</span> Calendrier
+      </div>
+      <div class="nav-item" onclick="showView('analytics')">
+        <span class="icon">📊</span> Analytique
+      </div>
+
+      <div class="nav-section">Catégories</div>
+      <div class="nav-item" onclick="filterByCategory('Streaming')">
+        <span class="icon">🎬</span> Streaming
+      </div>
+      <div class="nav-item" onclick="filterByCategory('IA & Tech')">
+        <span class="icon">🤖</span> IA & Tech
+      </div>
+      <div class="nav-item" onclick="filterByCategory('Bien-être')">
+        <span class="icon">🧘</span> Bien-être
+      </div>
+      <div class="nav-item" onclick="filterByCategory('Sport')">
+        <span class="icon">🏋️</span> Sport
+      </div>
+      <div class="nav-item" onclick="filterByCategory('Autre')">
+        <span class="icon">📦</span> Autres
+      </div>
+
+      <div class="nav-section">Actions</div>
+      <div class="nav-item" onclick="exportCSV()">
+        <span class="icon">📤</span> Exporter CSV
+      </div>
+    </nav>
+
+    <div>
+      <div class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-label">☀️ Mode clair</span>
+        <div class="toggle-switch"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div id="view-dashboard" class="view active">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Tableau de bord</div>
+          <div style="font-size:13px;color:var(--text3);margin-top:4px;" id="dashboard-date"></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" onclick="openModal()">+ Nouvel abonnement</button>
+        </div>
+      </div>
+
+      <div id="alert-bar" class="alert-bar" style="display:none;">
+        ⚠️ <div><strong id="alert-text"></strong> — vérifiez vos renouvellements imminents.</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total mensuel</div>
+          <div class="stat-value"><span class="currency">€</span><span id="stat-monthly">0</span></div>
+          <div class="stat-sub" id="stat-monthly-sub">0 abonnements actifs</div>
+          <div class="stat-icon">💳</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total annuel</div>
+          <div class="stat-value"><span class="currency">€</span><span id="stat-annual">0</span></div>
+          <div class="stat-sub">Projection sur 12 mois</div>
+          <div class="stat-icon">📈</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Abonnements actifs</div>
+          <div class="stat-value" id="stat-count">0</div>
+          <div class="stat-sub" id="stat-count-sub">Sur 0 au total</div>
+          <div class="stat-icon">✅</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Prochain renouvellement</div>
+          <div class="stat-value" style="font-size:18px;" id="stat-next">—</div>
+          <div class="stat-sub" id="stat-next-sub">Aucun prévu</div>
+          <div class="stat-icon">⏰</div>
+        </div>
+      </div>
+
+      <div id="savings-section"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="section-title" style="margin-bottom:16px;">Répartition par catégorie</div>
+          <canvas id="chart-pie"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="section-title" style="margin-bottom:16px;">Dépenses mensuelles</div>
+          <canvas id="chart-bar"></canvas>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">Renouvellements imminents</div>
+      </div>
+      <div id="upcoming-list" class="sub-grid"></div>
+    </div>
+
+    <!-- ═══ SUBSCRIPTIONS ═══ -->
+    <div id="view-subscriptions" class="view">
+      <div class="topbar">
+        <div class="page-title">Mes abonnements</div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="search-input" placeholder="Rechercher…" oninput="renderSubs()" />
+          </div>
+          <button class="btn btn-primary" onclick="openModal()">+ Ajouter</button>
+        </div>
+      </div>
+
+      <div class="filters" id="category-filters" style="margin-bottom:20px;"></div>
+      <div id="sub-list" class="sub-grid"></div>
+      <div id="sub-empty" class="empty-state" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <div class="empty-title">Aucun abonnement trouvé</div>
+        <div class="empty-sub">Ajoutez votre premier abonnement ou modifiez vos filtres.</div>
+      </div>
+    </div>
+
+    <!-- ═══ CALENDAR ═══ -->
+    <div id="view-calendar" class="view">
+      <div class="topbar">
+        <div class="page-title">Calendrier des renouvellements</div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="prevMonth()">←</button>
+          <span id="cal-month-label" style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;"></span>
+          <button class="btn btn-ghost" onclick="nextMonth()">→</button>
+        </div>
+      </div>
+      <div class="chart-card" style="margin-bottom:0;">
+        <div class="calendar-grid" id="cal-headers"></div>
+        <div class="calendar-grid" id="cal-grid" style="margin-top:4px;"></div>
+      </div>
+      <div id="cal-detail" style="margin-top:20px;"></div>
+    </div>
+
+    <!-- ═══ ANALYTICS ═══ -->
+    <div id="view-analytics" class="view">
+      <div class="topbar">
+        <div class="page-title">Analytique</div>
+      </div>
+      <div id="analytics-content"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ─── MODAL ─── -->
+<div class="modal-overlay" id="modal" onclick="closeModalIfOverlay(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Nouvel abonnement</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group full">
+        <label class="form-label">ICÔNE</label>
+        <div class="emoji-grid" id="emoji-grid"></div>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">COULEUR D'ACCENT</label>
+        <div class="color-row" id="color-row"></div>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">NOM DE L'ABONNEMENT</label>
+        <input class="form-input" type="text" id="f-name" placeholder="ex: Netflix, Claude Pro…" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">CATÉGORIE</label>
+        <select class="form-select" id="f-category">
+          <option>Streaming</option>
+          <option>IA & Tech</option>
+          <option>Productivité</option>
+          <option>Bien-être</option>
+          <option>Sport</option>
+          <option>Presse & Livres</option>
+          <option>Cloud & Stockage</option>
+          <option>Jeux</option>
+          <option>Musique</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">STATUT</label>
+        <select class="form-select" id="f-status">
+          <option value="active">Actif</option>
+          <option value="paused">En pause</option>
+          <option value="cancelled">Annulé</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">MONTANT (€)</label>
+        <input class="form-input" type="number" id="f-amount" placeholder="9.99" step="0.01" min="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">FRÉQUENCE</label>
+        <select class="form-select" id="f-frequency">
+          <option value="monthly">Mensuel</option>
+          <option value="annual">Annuel</option>
+          <option value="weekly">Hebdomadaire</option>
+          <option value="quarterly">Trimestriel</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">DATE DE RENOUVELLEMENT</label>
+        <input class="form-input" type="date" id="f-renewal" />
+      </div>
+      <div class="form-group full">
+        <label class="form-label">NOTES (optionnel)</label>
+        <input class="form-input" type="text" id="f-notes" placeholder="Plan famille, compte partagé…" />
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-primary" id="modal-save-btn" onclick="saveSub()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
