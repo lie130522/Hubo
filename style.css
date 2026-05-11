@@ -45,7 +45,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ─── LAYOUT ─── */
 .app { display: flex; min-height: 100vh; }
 .sidebar {
   width: 260px;
@@ -68,7 +67,6 @@ body {
   max-width: calc(100vw - 260px);
 }
 
-/* ─── LOGO ─── */
 .logo {
   display: flex; align-items: center; gap: 12px;
   margin-bottom: 36px; padding: 0 4px;
@@ -83,7 +81,6 @@ body {
 .logo-text { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
 .logo-sub { font-size: 11px; color: var(--text3); font-weight: 400; margin-top: -2px; letter-spacing: 0.5px; text-transform: uppercase; }
 
-/* ─── NAV ─── */
 .nav { flex: 1; }
 .nav-section { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); margin: 20px 4px 8px; }
 .nav-item {
@@ -103,7 +100,6 @@ body {
 }
 .nav-badge.warn { background: var(--orange); }
 
-/* ─── THEME TOGGLE ─── */
 .theme-toggle {
   display: flex; align-items: center; gap: 10px;
   padding: 12px; border-radius: var(--radius-sm);
@@ -127,7 +123,6 @@ body {
 [data-theme="light"] .toggle-switch { background: var(--accent); }
 [data-theme="light"] .toggle-switch::after { left: 19px; background: white; }
 
-/* ─── TOPBAR ─── */
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 32px;
@@ -148,7 +143,6 @@ body {
 }
 .search-box input::placeholder { color: var(--text3); }
 
-/* ─── BUTTONS ─── */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 20px; border-radius: var(--radius-sm);
@@ -170,7 +164,6 @@ body {
 .btn-danger { background: rgba(255,107,107,0.12); color: var(--red); border: 1px solid rgba(255,107,107,0.2); }
 .btn-danger:hover { background: rgba(255,107,107,0.2); }
 
-/* ─── STATS CARDS ─── */
 .stats-grid {
   display: grid; grid-template-columns: repeat(4, 1fr);
   gap: 16px; margin-bottom: 28px;
@@ -194,7 +187,6 @@ body {
 .stat-sub { font-size: 12px; color: var(--text3); margin-top: 6px; }
 .stat-icon { position: absolute; top: 18px; right: 18px; font-size: 24px; opacity: 0.15; }
 
-/* ─── SECTION HEADER ─── */
 .section-header {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 16px;
@@ -209,7 +201,6 @@ body {
 .filter-chip:hover { border-color: var(--accent); color: var(--accent2); }
 .filter-chip.active { background: var(--accent); border-color: var(--accent); color: white; }
 
-/* ─── SUB GRID ─── */
 .sub-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 16px;
@@ -255,7 +246,6 @@ body {
 .renewal-soon { border-color: rgba(255,179,71,0.3); }
 .renewal-soon .sub-renewal { color: var(--orange); }
 
-/* ─── CHARTS SECTION ─── */
 .charts-grid {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 16px; margin-bottom: 28px;
@@ -266,7 +256,6 @@ body {
 }
 .chart-card canvas { max-height: 220px; }
 
-/* ─── CALENDAR VIEW ─── */
 .calendar-grid {
   display: grid; grid-template-columns: repeat(7, 1fr);
   gap: 4px; margin-top: 12px;
@@ -284,7 +273,6 @@ body {
 .cal-day.empty { opacity: 0; pointer-events: none; }
 .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin-top: 2px; }
 
-/* ─── MODAL ─── */
 .modal-overlay {
   display: none; position: fixed; inset: 0;
   background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
@@ -305,7 +293,6 @@ body {
 .modal-close { background: var(--bg3); border: none; color: var(--text2); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; transition: var(--transition); }
 .modal-close:hover { background: var(--bg4); color: var(--text); }
 
-/* ─── FORM ─── */
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .form-group { display: flex; flex-direction: column; gap: 6px; }
 .form-group.full { grid-column: 1 / -1; }
@@ -335,7 +322,6 @@ body {
 .emoji-opt.selected { border-color: var(--accent); background: var(--accent-glow); }
 .modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
 
-/* ─── EMPTY STATE ─── */
 .empty-state {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 80px 40px; text-align: center;
@@ -344,7 +330,6 @@ body {
 .empty-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
 .empty-sub { color: var(--text3); font-size: 14px; max-width: 320px; line-height: 1.6; }
 
-/* ─── ALERT BANNER ─── */
 .alert-bar {
   display: flex; align-items: center; gap: 12px;
   background: rgba(255,179,71,0.08); border: 1px solid rgba(255,179,71,0.2);
@@ -353,7 +338,6 @@ body {
 }
 .alert-bar strong { font-weight: 700; }
 
-/* ─── TABS ─── */
 .tabs { display: flex; gap: 4px; background: var(--bg2); border-radius: var(--radius-sm); padding: 4px; border: 1px solid var(--border); margin-bottom: 24px; }
 .tab {
   flex: 1; padding: 8px; text-align: center; font-size: 13px; font-weight: 600;
@@ -361,7 +345,6 @@ body {
 }
 .tab.active { background: var(--accent); color: white; }
 
-/* ─── SAVINGS BANNER ─── */
 .savings-card {
   background: linear-gradient(135deg, rgba(124,106,255,0.12), rgba(34,211,160,0.06));
   border: 1px solid rgba(124,106,255,0.2); border-radius: var(--radius);
@@ -374,16 +357,13 @@ body {
 .savings-value { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--green); }
 .savings-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
 
-/* ─── VIEWS ─── */
 .view { display: none; }
 .view.active { display: block; }
 
-/* ─── SCROLLBAR ─── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg2); }
 ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
 
-/* ─── RESPONSIVE ─── */
 @media (max-width: 900px) {
   .sidebar { width: 220px; }
   .main { margin-left: 220px; }
